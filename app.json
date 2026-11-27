@@ -1,6 +1,6 @@
 {
   "id": "io.quatt.battery",
-  "version": "2.0.2",
+  "version": "2.1.0",
   "compatibility": ">=12.1.0",
   "sdk": 3,
   "name": {
@@ -57,7 +57,12 @@
         "quatt_solar_production_kwh",
         "quatt_house_consumption_kwh",
         "quatt_grid_import_kwh",
-        "quatt_grid_export_kwh"
+        "quatt_grid_export_kwh",
+        "quatt_charged_today",
+        "quatt_discharged_today",
+        "quatt_battery_charged_kwh",
+        "quatt_battery_discharged_kwh",
+        "quatt_savings_without_solar"
       ],
       "capabilitiesOptions": {
         "measure_battery": {
@@ -208,6 +213,36 @@
           "title": {
             "en": "Grid export today",
             "nl": "Netexport vandaag"
+          }
+        },
+        "quatt_charged_today": {
+          "title": {
+            "en": "Energy charged today",
+            "nl": "Vandaag geladen energie"
+          }
+        },
+        "quatt_discharged_today": {
+          "title": {
+            "en": "Energy discharged today",
+            "nl": "Vandaag ontladen energie"
+          }
+        },
+        "quatt_battery_charged_kwh": {
+          "title": {
+            "en": "Battery charged today (flow)",
+            "nl": "Batterij geladen vandaag (stroom)"
+          }
+        },
+        "quatt_battery_discharged_kwh": {
+          "title": {
+            "en": "Battery discharged today (flow)",
+            "nl": "Batterij ontladen vandaag (stroom)"
+          }
+        },
+        "quatt_savings_without_solar": {
+          "title": {
+            "en": "Total savings without solar",
+            "nl": "Totale besparing zonder zon"
           }
         }
       },
@@ -573,6 +608,81 @@
       "setable": false,
       "uiComponent": "sensor",
       "icon": "/assets/capabilities/quatt_grid_export.svg"
+    },
+    "quatt_charged_today": {
+      "type": "number",
+      "title": {
+        "en": "Energy charged today",
+        "nl": "Vandaag geladen energie"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/quatt_battery_max.svg"
+    },
+    "quatt_discharged_today": {
+      "type": "number",
+      "title": {
+        "en": "Energy discharged today",
+        "nl": "Vandaag ontladen energie"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/quatt_battery_min.svg"
+    },
+    "quatt_battery_charged_kwh": {
+      "type": "number",
+      "title": {
+        "en": "Battery charged today (flow)",
+        "nl": "Batterij geladen vandaag (stroom)"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/quatt_battery_max.svg"
+    },
+    "quatt_battery_discharged_kwh": {
+      "type": "number",
+      "title": {
+        "en": "Battery discharged today (flow)",
+        "nl": "Batterij ontladen vandaag (stroom)"
+      },
+      "units": {
+        "en": "kWh"
+      },
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/quatt_battery_min.svg"
+    },
+    "quatt_savings_without_solar": {
+      "type": "number",
+      "title": {
+        "en": "Total savings without solar",
+        "nl": "Totale besparing zonder zon"
+      },
+      "units": {
+        "en": "€"
+      },
+      "decimals": 2,
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/capabilities/quatt_savings_total.svg"
     }
   },
   "flow": {
