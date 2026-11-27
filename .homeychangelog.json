@@ -64,6 +64,7 @@
     "nl": "5 nieuwe capabilities toegevoegd vanuit de Quatt API: Vandaag geladen energie (kWh, uit insights), Vandaag ontladen energie (kWh, uit insights), Batterij geladen vandaag (kWh, uit energiestroom), Batterij ontladen vandaag (kWh, uit energiestroom), Totale besparing zonder zon (€). Bestaande gekoppelde apparaten ontvangen deze capabilities automatisch."
   },
   "2.1.0": {
-    "en": "English"
+    "en": "Added 5 new capabilities from the Quatt API: Energy charged today (kWh), Energy discharged today (kWh), Battery charged today (kWh, energy flow), Battery discharged today (kWh, energy flow), Total savings without solar (€). Existing paired devices receive these capabilities automatically.",
+    "nl": "5 nieuwe capabilities toegevoegd vanuit de Quatt API: Vandaag geladen energie (kWh), Vandaag ontladen energie (kWh), Batterij geladen vandaag (kWh, energiestroom), Batterij ontladen vandaag (kWh, energiestroom), Totale besparing zonder zon (€). Bestaande gekoppelde apparaten ontvangen deze capabilities automatisch."
   }
 }

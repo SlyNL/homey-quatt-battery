@@ -42,6 +42,9 @@ class QuattHomeBatteryDevice extends Device {
       'quatt_max_soc_today', 'quatt_min_soc_today',
       'quatt_solar_production_kwh', 'quatt_house_consumption_kwh',
       'quatt_grid_import_kwh', 'quatt_grid_export_kwh',
+      'quatt_charged_today', 'quatt_discharged_today',
+      'quatt_battery_charged_kwh', 'quatt_battery_discharged_kwh',
+      'quatt_savings_without_solar',
     ];
     for (const cap of newCapabilities) {
       if (!this.hasCapability(cap)) {
@@ -79,6 +82,11 @@ class QuattHomeBatteryDevice extends Device {
       'quatt_house_consumption_kwh':       0,
       'quatt_grid_import_kwh':             0,
       'quatt_grid_export_kwh':             0,
+      'quatt_charged_today':               0,
+      'quatt_discharged_today':            0,
+      'quatt_battery_charged_kwh':         0,
+      'quatt_battery_discharged_kwh':      0,
+      'quatt_savings_without_solar':       0,
     };
 
     for (const [capId, defaultVal] of Object.entries(defaultValues)) {
@@ -243,12 +251,12 @@ class QuattHomeBatteryDevice extends Device {
         try {
           await trigBelow.trigger(this, {}, { threshold: newSoc });
         } catch (err) {
-          this.debug(`battery_soc_below trigger failed: ${err.message}`);
+          this.log(`battery_soc_below trigger failed: ${err.message}`);
         }
         try {
           await trigAbove.trigger(this, {}, { threshold: newSoc });
         } catch (err) {
-          this.debug(`battery_soc_above trigger failed: ${err.message}`);
+          this.log(`battery_soc_above trigger failed: ${err.message}`);
         }
       }
       this._lastSoc = newSoc;
@@ -280,7 +288,7 @@ class QuattHomeBatteryDevice extends Device {
           try {
             await this.homey.flow.getDeviceTriggerCard(cardId).trigger(this, {}, {});
           } catch (err) {
-            this.debug(`Flow trigger '${cardId}' not available yet: ${err.message}`);
+            this.log(`Flow trigger '${cardId}' not available yet: ${err.message}`);
           }
         };
 
@@ -300,6 +308,11 @@ class QuattHomeBatteryDevice extends Device {
         EMERGENCY_CHARGING:    'Noodladen',
         GRID_FEED_IN:          'Net teruglevering',
         SELF_CONSUMPTION:      'Eigenverbruik',
+        USING_BATTERY_ENERGY:  'Batterij energie',
+        PEAK_SHAVING:          'Piekafschaving',
+        DEMAND_RESPONSE:       'Vraagrespons',
+        FREQUENCY_REGULATION:  'Frequentieregeling',
+        VOLTAGE_SUPPORT:       'Spanningsondersteuning',
       }));
     }
 
@@ -335,6 +348,8 @@ class QuattHomeBatteryDevice extends Device {
         await this._setCapSafe('quatt_savings_solar', cum.solarSavingsEurInclVat);
       if (cum.imbalanceSavingsEurInclVat !== undefined)
         await this._setCapSafe('quatt_savings_imbalance', cum.imbalanceSavingsEurInclVat);
+      if (cum.totalSavingsWithoutSolarEurInclVat !== undefined)
+        await this._setCapSafe('quatt_savings_without_solar', cum.totalSavingsWithoutSolarEurInclVat);
 
       if (yest.totalSavingsEurInclVat !== undefined)
         await this._setCapSafe('quatt_savings_yesterday', yest.totalSavingsEurInclVat);
@@ -354,6 +369,8 @@ class QuattHomeBatteryDevice extends Device {
       if (ins.peakDischargeKw !== undefined) await this._setCapSafe('quatt_peak_discharge_kw', ins.peakDischargeKw);
       if (ins.maxChargeStatePercent != null) await this._setCapSafe('quatt_max_soc_today',     ins.maxChargeStatePercent);
       if (ins.minChargeStatePercent != null) await this._setCapSafe('quatt_min_soc_today',     ins.minChargeStatePercent);
+      if (ins.totalChargedKwh    !== undefined) await this._setCapSafe('quatt_charged_today',    ins.totalChargedKwh);
+      if (ins.totalDischargedKwh !== undefined) await this._setCapSafe('quatt_discharged_today', ins.totalDischargedKwh);
     }
 
     // ── Energy flow (solar, house, grid) ─────────────────────────────────
@@ -364,6 +381,8 @@ class QuattHomeBatteryDevice extends Device {
       if (ef.houseConsumptionKWh !== undefined) await this._setCapSafe('quatt_house_consumption_kwh', ef.houseConsumptionKWh);
       if (ef.gridImportKWh       !== undefined) await this._setCapSafe('quatt_grid_import_kwh',       ef.gridImportKWh);
       if (ef.gridExportKWh       !== undefined) await this._setCapSafe('quatt_grid_export_kwh',       ef.gridExportKWh);
+      if (ef.batteryChargedKWh   !== undefined) await this._setCapSafe('quatt_battery_charged_kwh',   ef.batteryChargedKWh);
+      if (ef.batteryDischargedKWh !== undefined) await this._setCapSafe('quatt_battery_discharged_kwh', ef.batteryDischargedKWh);
     }
 
     // ── Cumulative energy meters (required for Homey Energy overview) ────────
